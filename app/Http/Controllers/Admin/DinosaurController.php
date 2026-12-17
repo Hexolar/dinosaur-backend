@@ -15,6 +15,11 @@ class DinosaurController extends Controller
         return view('admin.dashboard', ['dinosaurs' => Dinosaur::orderBy('name')->get()]);
     }
 
+    public function show(Dinosaur $dinosaur)
+    {
+        return $dinosaur;
+    }
+
     public function create()
     {
         return view('admin.dinosaurs.form', ['dinosaur' => new Dinosaur()]);

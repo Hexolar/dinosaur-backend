@@ -16,5 +16,4 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/admin', [DinosaurController::class, 'index'])->name('dashboard');
     Route::resource('/admin/dinosaurs', DinosaurController::class)->except(['index', 'show']);
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-});
+    Route::post('/logout', [AuthController::class,
